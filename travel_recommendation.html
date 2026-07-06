@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Travel Recommendations</title>
+		<style>
+			:root{ --primary:#0b7285; --accent:#f59f00; --bg:#f4f6f8 }
+			body{ margin:0;font-family:Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:var(--bg);color:#111 }
+			nav{ display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06);position:sticky;top:0;z-index:10 }
+			.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--primary)}
+			.brand img{height:36px;width:36px;border-radius:6px}
+			.nav-links{display:flex;gap:16px;align-items:center}
+			.nav-links a{color:#333;text-decoration:none;padding:6px 8px;border-radius:4px}
+			.nav-links a:hover{background:rgba(11,114,133,.06)}
+			.search-container{display:flex;gap:8px;align-items:center}
+			.search-container input{padding:8px;border:1px solid #ddd;border-radius:4px;width:220px}
+			.btn{padding:8px 10px;border:none;border-radius:4px;background:var(--primary);color:#fff;cursor:pointer}
+			.btn.secondary{background:#666}
+			main{padding:24px}
+			/* Home banner */
+			.hero{height:320px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;margin-bottom:18px}
+			.hero h1{font-size:32px;margin:0 12px}
+			.section{background:#fff;padding:18px;border-radius:8px;margin-bottom:18px}
+			.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+			.card{background:#fff;border:1px solid #eee;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+			.card img{width:100%;height:140px;object-fit:cover}
+			.card .content{padding:12px}
+			/* Contact form */
+			form input, form textarea{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;margin-bottom:8px}
+			footer{font-size:13px;color:#666;text-align:center;padding:16px}
+			@media(max-width:640px){ .search-container input{width:120px} }
+		</style>
+	</head>
+	<body>
+		<nav>
+			<div class="brand"><img src="https://images.unsplash.com/photo-1502920917128-1aa500764b9e?q=80&w=400&auto=format&fit=crop" alt="logo"><span>Travel Recommendations</span></div>
+			<div class="nav-links">
+				<a href="#home" data-link>Home</a>
+				<a href="#about" data-link>About Us</a>
+				<a href="#contact" data-link>Contact Us</a>
+			</div>
+			<div class="search-container" id="searchContainer">
+				<input id="searchInput" placeholder="Search: beach, temple, country" aria-label="search">
+				<button id="searchBtn" class="btn">Search</button>
+				<button id="resetBtn" class="btn secondary">Reset</button>
+			</div>
+		</nav>
+
+		<main>
+			<section id="home" class="section">
+				<div class="hero">
+					<div>
+						<h1>Find your next favorite destination</h1>
+						<p style="opacity:.95">Search beaches, temples, or countries to get curated recommendations.</p>
+					</div>
+				</div>
+				<div class="section">
+					<h2>Introduction</h2>
+					<p>This website helps you discover travel destinations. Use the search in the navbar to look for beaches, temples, or specific countries. Results appear below in a responsive grid.</p>
+				</div>
+			</section>
+
+			<section id="results" class="section">
+				<h2>Recommendations</h2>
+				<div id="resultsGrid" class="grid"></div>
+			</section>
+
+			<section id="about" class="section">
+				<h2>About Us</h2>
+				<p>We are a small team passionate about travel and recommending memorable experiences.</p>
+				<h3>Team</h3>
+				<div class="grid">
+					<div class="card"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop"><div class="content"><strong>Alice Johnson</strong><div>Founder &amp; CEO</div></div></div>
+					<div class="card"><img src="https://images.unsplash.com/photo-1545996124-1b3e7f3a8f6c?q=80&w=800&auto=format&fit=crop"><div class="content"><strong>Mark Lee</strong><div>Product Manager</div></div></div>
+					<div class="card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop"><div class="content"><strong>Sara Gomez</strong><div>Lead Designer</div></div></div>
+				</div>
+			</section>
+
+			<section id="contact" class="section">
+				<h2>Contact Us</h2>
+				<form id="contactForm">
+					<input type="text" id="name" placeholder="Your name" required>
+					<input type="email" id="email" placeholder="Your email" required>
+					<textarea id="message" rows="6" placeholder="Your message" required></textarea>
+					<button type="submit" class="btn">Submit</button>
+				</form>
+			</section>
+		</main>
+
+		<footer>
+			© Travel Recommendations — demo project
+		</footer>
+
+		<script src="travel_recommendation.js"></script>
+	</body>
+</html>
